@@ -1,0 +1,1203 @@
+{
+  "version": "1.0",
+  "scenarios": [
+    {
+      "id": "eq_straight_right",
+      "type": "equal",
+      "title": "Помеха справа",
+      "description": "Вы движетесь прямо через равнозначный нерегулируемый перекрёсток. Справа приближается другой автомобиль.",
+      "difficulty": 1,
+      "road_layout": {
+        "type": "cross",
+        "lanes": 2,
+        "has_traffic_light": false,
+        "has_crosswalk": true,
+        "has_regulator": false,
+        "has_signs": false,
+        "signs": [],
+        "main_road_direction": "equal",
+        "light_state": "none",
+        "regulator_pose": "none"
+      },
+      "actors": [
+        {
+          "id": "player",
+          "type": "player",
+          "sprite": "car_blue",
+          "start_pos": {
+            "x": 0.65,
+            "y": -4.6
+          },
+          "start_rotation": 0,
+          "target_pos": {
+            "x": 0.65,
+            "y": 4.6
+          },
+          "path": [
+            {
+              "x": 0.65,
+              "y": -4.6
+            },
+            {
+              "x": 0.65,
+              "y": 4.6
+            }
+          ],
+          "priority": "normal"
+        },
+        {
+          "id": "npc_right",
+          "type": "npc",
+          "sprite": "car_red",
+          "start_pos": {
+            "x": 4.6,
+            "y": 0.65
+          },
+          "start_rotation": -90,
+          "target_pos": {
+            "x": -4.6,
+            "y": 0.65
+          },
+          "path": [
+            {
+              "x": 4.6,
+              "y": 0.65
+            },
+            {
+              "x": -4.6,
+              "y": 0.65
+            }
+          ],
+          "priority": "normal"
+        }
+      ],
+      "question": "Как вы должны поступить?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Проехать первым: я двигаюсь прямо",
+          "is_correct": false,
+          "feedback": "Направление движения преимущества не даёт. На равнозначном перекрёстке нужно уступить помехе справа — п. 13.11 ПДД.",
+          "animation": "collision"
+        },
+        {
+          "id": "b",
+          "text": "Уступить автомобилю справа",
+          "is_correct": true,
+          "feedback": "Верно. На пересечении равнозначных дорог водитель уступает транспортному средству, приближающемуся справа — п. 13.11 ПДД.",
+          "animation": "yield"
+        },
+        {
+          "id": "c",
+          "text": "Проехать первым, если успеваю",
+          "is_correct": false,
+          "feedback": "Оценка скорости не отменяет обязанность уступить. Автомобиль справа имеет преимущество по п. 13.11 ПДД.",
+          "animation": "collision"
+        }
+      ]
+    },
+    {
+      "id": "eq_left_oncoming",
+      "type": "equal",
+      "title": "Левый поворот и встречный",
+      "description": "На равнозначном перекрёстке вы поворачиваете налево. Встречный автомобиль продолжает движение прямо.",
+      "difficulty": 2,
+      "road_layout": {
+        "type": "cross",
+        "lanes": 2,
+        "has_traffic_light": false,
+        "has_crosswalk": true,
+        "has_regulator": false,
+        "has_signs": false,
+        "signs": [],
+        "main_road_direction": "equal",
+        "light_state": "none",
+        "regulator_pose": "none"
+      },
+      "actors": [
+        {
+          "id": "player",
+          "type": "player",
+          "sprite": "car_blue",
+          "start_pos": {
+            "x": 0.65,
+            "y": -4.6
+          },
+          "start_rotation": 0,
+          "target_pos": {
+            "x": -4.6,
+            "y": 0.65
+          },
+          "path": [
+            {
+              "x": 0.65,
+              "y": -4.6
+            },
+            {
+              "x": 0.65,
+              "y": 0.65
+            },
+            {
+              "x": 0.15,
+              "y": 0.65
+            },
+            {
+              "x": -4.6,
+              "y": 0.65
+            }
+          ],
+          "priority": "normal"
+        },
+        {
+          "id": "npc_oncoming",
+          "type": "npc",
+          "sprite": "car_red",
+          "start_pos": {
+            "x": -0.65,
+            "y": 4.6
+          },
+          "start_rotation": 180,
+          "target_pos": {
+            "x": -0.65,
+            "y": -4.6
+          },
+          "path": [
+            {
+              "x": -0.65,
+              "y": 4.6
+            },
+            {
+              "x": -0.65,
+              "y": -4.6
+            }
+          ],
+          "priority": "normal"
+        }
+      ],
+      "question": "Кому следует уступить дорогу?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Встречный должен уступить поворачивающему",
+          "is_correct": false,
+          "feedback": "Это не так. При повороте налево вы обязаны уступить встречному транспорту, движущемуся прямо или направо — п. 13.12 ПДД.",
+          "animation": "collision"
+        },
+        {
+          "id": "b",
+          "text": "Я должен уступить встречному автомобилю",
+          "is_correct": true,
+          "feedback": "Верно. Поворачивающий налево уступает встречному транспорту, которое движется прямо или направо — п. 13.12 ПДД.",
+          "animation": "yield"
+        }
+      ]
+    },
+    {
+      "id": "uneq_secondary_enter",
+      "type": "unequal",
+      "title": "Выезд со второстепенной",
+      "description": "Вы приближаетесь к перекрёстку по второстепенной дороге. По главной дороге справа движется автомобиль.",
+      "difficulty": 1,
+      "road_layout": {
+        "type": "cross",
+        "lanes": 2,
+        "has_traffic_light": false,
+        "has_crosswalk": true,
+        "has_regulator": false,
+        "has_signs": true,
+        "signs": [
+          "2.4"
+        ],
+        "main_road_direction": "horizontal",
+        "light_state": "none",
+        "regulator_pose": "none"
+      },
+      "actors": [
+        {
+          "id": "player",
+          "type": "player",
+          "sprite": "car_blue",
+          "start_pos": {
+            "x": 0.65,
+            "y": -4.6
+          },
+          "start_rotation": 0,
+          "target_pos": {
+            "x": 0.65,
+            "y": 4.6
+          },
+          "path": [
+            {
+              "x": 0.65,
+              "y": -4.6
+            },
+            {
+              "x": 0.65,
+              "y": 4.6
+            }
+          ],
+          "priority": "normal"
+        },
+        {
+          "id": "npc_main",
+          "type": "npc",
+          "sprite": "car_red",
+          "start_pos": {
+            "x": 4.6,
+            "y": 0.65
+          },
+          "start_rotation": -90,
+          "target_pos": {
+            "x": -4.6,
+            "y": 0.65
+          },
+          "path": [
+            {
+              "x": 4.6,
+              "y": 0.65
+            },
+            {
+              "x": -4.6,
+              "y": 0.65
+            }
+          ],
+          "priority": "normal"
+        }
+      ],
+      "question": "Каков правильный порядок действий?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Уступить и проехать после автомобиля",
+          "is_correct": true,
+          "feedback": "Верно. Транспорт на главной дороге имеет преимущество независимо от направления дальнейшего движения — п. 13.9 ПДД.",
+          "animation": "yield"
+        },
+        {
+          "id": "b",
+          "text": "Проехать первым, если двигаюсь прямо",
+          "is_correct": false,
+          "feedback": "Движение прямо по второстепенной дороге преимущества не даёт. Нужно уступить транспорту на главной — п. 13.9 ПДД.",
+          "animation": "collision"
+        }
+      ]
+    },
+    {
+      "id": "uneq_main_left",
+      "type": "unequal",
+      "title": "Поворот с главной дороги",
+      "description": "Вы находитесь на главной дороге и поворачиваете налево. Со второстепенной дороги справа приближается автомобиль.",
+      "difficulty": 2,
+      "road_layout": {
+        "type": "cross",
+        "lanes": 2,
+        "has_traffic_light": false,
+        "has_crosswalk": true,
+        "has_regulator": false,
+        "has_signs": true,
+        "signs": [
+          "2.1"
+        ],
+        "main_road_direction": "vertical",
+        "light_state": "none",
+        "regulator_pose": "none"
+      },
+      "actors": [
+        {
+          "id": "player",
+          "type": "player",
+          "sprite": "car_blue",
+          "start_pos": {
+            "x": 0.65,
+            "y": -4.6
+          },
+          "start_rotation": 0,
+          "target_pos": {
+            "x": -4.6,
+            "y": 0.65
+          },
+          "path": [
+            {
+              "x": 0.65,
+              "y": -4.6
+            },
+            {
+              "x": 0.65,
+              "y": 0.65
+            },
+            {
+              "x": 0.15,
+              "y": 0.65
+            },
+            {
+              "x": -4.6,
+              "y": 0.65
+            }
+          ],
+          "priority": "normal"
+        },
+        {
+          "id": "npc_secondary",
+          "type": "npc",
+          "sprite": "car_red",
+          "start_pos": {
+            "x": 4.6,
+            "y": 0.65
+          },
+          "start_rotation": -90,
+          "target_pos": {
+            "x": -4.6,
+            "y": 0.65
+          },
+          "path": [
+            {
+              "x": 4.6,
+              "y": 0.65
+            },
+            {
+              "x": 2.6,
+              "y": 0.65
+            }
+          ],
+          "priority": "wait"
+        }
+      ],
+      "question": "Можно ли выполнить поворот первым?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Да, автомобиль на второстепенной ждёт",
+          "is_correct": true,
+          "feedback": "Верно. Вы на главной дороге, поэтому автомобиль на второстепенной обязан уступить вам — п. 13.9 ПДД.",
+          "animation": "pass"
+        },
+        {
+          "id": "b",
+          "text": "Нет, помеха справа важнее главной дороги",
+          "is_correct": false,
+          "feedback": "Правило помехи справа действует между равнозначными участниками. Здесь приоритет определяет главная дорога — п. 13.9 ПДД.",
+          "animation": "wait"
+        }
+      ]
+    },
+    {
+      "id": "light_red_stop",
+      "type": "traffic_light",
+      "title": "Красный сигнал",
+      "description": "Для вашего направления горит красный сигнал светофора. По поперечной дороге движется автомобиль.",
+      "difficulty": 1,
+      "road_layout": {
+        "type": "cross",
+        "lanes": 2,
+        "has_traffic_light": true,
+        "has_crosswalk": true,
+        "has_regulator": false,
+        "has_signs": false,
+        "signs": [],
+        "main_road_direction": "equal",
+        "light_state": "red",
+        "regulator_pose": "none"
+      },
+      "actors": [
+        {
+          "id": "player",
+          "type": "player",
+          "sprite": "car_blue",
+          "start_pos": {
+            "x": 0.65,
+            "y": -4.6
+          },
+          "start_rotation": 0,
+          "target_pos": {
+            "x": 0.65,
+            "y": 4.6
+          },
+          "path": [
+            {
+              "x": 0.65,
+              "y": -4.6
+            },
+            {
+              "x": 0.65,
+              "y": 4.6
+            }
+          ],
+          "priority": "normal"
+        },
+        {
+          "id": "npc_cross",
+          "type": "npc",
+          "sprite": "car_red",
+          "start_pos": {
+            "x": 4.6,
+            "y": 0.65
+          },
+          "start_rotation": -90,
+          "target_pos": {
+            "x": -4.6,
+            "y": 0.65
+          },
+          "path": [
+            {
+              "x": 4.6,
+              "y": 0.65
+            },
+            {
+              "x": -4.6,
+              "y": 0.65
+            }
+          ],
+          "priority": "normal"
+        }
+      ],
+      "question": "Что нужно сделать?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Остановиться перед перекрёстком",
+          "is_correct": true,
+          "feedback": "Верно. Красный сигнал запрещает движение. Следует остановиться перед стоп-линией или пересекаемой проезжей частью — п. 6.2, 6.13 ПДД.",
+          "animation": "stop"
+        },
+        {
+          "id": "b",
+          "text": "Проехать, если поперёк никто не едет",
+          "is_correct": false,
+          "feedback": "Красный сигнал запрещает движение независимо от интенсивности потока. Исключения здесь не предусмотрены — п. 6.2 ПДД.",
+          "animation": "violation"
+        },
+        {
+          "id": "c",
+          "text": "Ускориться и быстро пересечь перекрёсток",
+          "is_correct": false,
+          "feedback": "Это нарушение запрещающего сигнала и особенно опасный манёвр. На красный необходимо остановиться — п. 6.2 ПДД.",
+          "animation": "violation"
+        }
+      ]
+    },
+    {
+      "id": "light_green_left",
+      "type": "traffic_light",
+      "title": "Зелёный: поворот налево",
+      "description": "Горит зелёный сигнал. Вы поворачиваете налево, а встречный автомобиль едет прямо.",
+      "difficulty": 3,
+      "road_layout": {
+        "type": "cross",
+        "lanes": 2,
+        "has_traffic_light": true,
+        "has_crosswalk": true,
+        "has_regulator": false,
+        "has_signs": false,
+        "signs": [],
+        "main_road_direction": "equal",
+        "light_state": "green",
+        "regulator_pose": "none"
+      },
+      "actors": [
+        {
+          "id": "player",
+          "type": "player",
+          "sprite": "car_blue",
+          "start_pos": {
+            "x": 0.65,
+            "y": -4.6
+          },
+          "start_rotation": 0,
+          "target_pos": {
+            "x": -4.6,
+            "y": 0.65
+          },
+          "path": [
+            {
+              "x": 0.65,
+              "y": -4.6
+            },
+            {
+              "x": 0.65,
+              "y": 0.65
+            },
+            {
+              "x": 0.15,
+              "y": 0.65
+            },
+            {
+              "x": -4.6,
+              "y": 0.65
+            }
+          ],
+          "priority": "normal"
+        },
+        {
+          "id": "npc_oncoming",
+          "type": "npc",
+          "sprite": "car_red",
+          "start_pos": {
+            "x": -0.65,
+            "y": 4.6
+          },
+          "start_rotation": 180,
+          "target_pos": {
+            "x": -0.65,
+            "y": -4.6
+          },
+          "path": [
+            {
+              "x": -0.65,
+              "y": 4.6
+            },
+            {
+              "x": -0.65,
+              "y": -4.6
+            }
+          ],
+          "priority": "normal"
+        }
+      ],
+      "question": "Разрешает ли зелёный повернуть первым?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Да, зелёный даёт преимущество во всех направлениях",
+          "is_correct": false,
+          "feedback": "Зелёный разрешает движение, но не отменяет правила манёвра. При повороте налево нужно уступить встречному — п. 13.4 ПДД.",
+          "animation": "collision"
+        },
+        {
+          "id": "b",
+          "text": "Нет, сначала пропускаю встречный автомобиль",
+          "is_correct": true,
+          "feedback": "Верно. При повороте налево на разрешающий сигнал уступают встречному транспорту, движущемуся прямо или направо — п. 13.4 ПДД.",
+          "animation": "yield"
+        }
+      ]
+    },
+    {
+      "id": "light_arrow_left",
+      "type": "traffic_light",
+      "title": "Дополнительная секция",
+      "description": "Горит красный и зелёная стрелка налево. На пути поворота находится пешеход.",
+      "difficulty": 2,
+      "road_layout": {
+        "type": "cross",
+        "lanes": 2,
+        "has_traffic_light": true,
+        "has_crosswalk": true,
+        "has_regulator": false,
+        "has_signs": false,
+        "signs": [],
+        "main_road_direction": "equal",
+        "light_state": "red_arrow_left",
+        "regulator_pose": "none"
+      },
+      "actors": [
+        {
+          "id": "player",
+          "type": "player",
+          "sprite": "car_blue",
+          "start_pos": {
+            "x": 0.65,
+            "y": -4.6
+          },
+          "start_rotation": 0,
+          "target_pos": {
+            "x": -4.6,
+            "y": 0.65
+          },
+          "path": [
+            {
+              "x": 0.65,
+              "y": -4.6
+            },
+            {
+              "x": 0.65,
+              "y": 0.65
+            },
+            {
+              "x": 0.15,
+              "y": 0.65
+            },
+            {
+              "x": -4.6,
+              "y": 0.65
+            }
+          ],
+          "priority": "normal"
+        },
+        {
+          "id": "pedestrian",
+          "type": "pedestrian",
+          "sprite": "pedestrian",
+          "start_pos": {
+            "x": -2.5,
+            "y": -2.3
+          },
+          "start_rotation": 0,
+          "target_pos": {
+            "x": -2.5,
+            "y": 2.3
+          },
+          "path": [
+            {
+              "x": -2.5,
+              "y": -2.3
+            },
+            {
+              "x": -2.5,
+              "y": 2.3
+            }
+          ],
+          "priority": "normal"
+        }
+      ],
+      "question": "Как выполнить разрешённый поворот?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Повернуть, пропустив пешехода",
+          "is_correct": true,
+          "feedback": "Верно. Стрелка разрешает поворот при красном, но водитель обязан уступить пешеходам на переходе — п. 6.3, 14.1 ПДД.",
+          "animation": "yield"
+        },
+        {
+          "id": "b",
+          "text": "Повернуть первым: стрелка даёт полный приоритет",
+          "is_correct": false,
+          "feedback": "Дополнительная секция разрешает направление, но не преимущество перед пешеходами. Их необходимо пропустить — п. 14.1 ПДД.",
+          "animation": "collision"
+        },
+        {
+          "id": "c",
+          "text": "Стоять до полного зелёного сигнала",
+          "is_correct": false,
+          "feedback": "Ждать полный зелёный не требуется: стрелка уже разрешает поворот налево. Но двигаться можно только пропустив пешехода — п. 6.3 ПДД.",
+          "animation": "wait"
+        }
+      ]
+    },
+    {
+      "id": "light_yellow_blink",
+      "type": "traffic_light",
+      "title": "Мигающий жёлтый",
+      "description": "Светофор мигает жёлтым. Знак показывает, что вы на второстепенной дороге; по главной едет автомобиль.",
+      "difficulty": 2,
+      "road_layout": {
+        "type": "cross",
+        "lanes": 2,
+        "has_traffic_light": true,
+        "has_crosswalk": true,
+        "has_regulator": false,
+        "has_signs": true,
+        "signs": [
+          "2.4"
+        ],
+        "main_road_direction": "horizontal",
+        "light_state": "yellow_blink",
+        "regulator_pose": "none"
+      },
+      "actors": [
+        {
+          "id": "player",
+          "type": "player",
+          "sprite": "car_blue",
+          "start_pos": {
+            "x": 0.65,
+            "y": -4.6
+          },
+          "start_rotation": 0,
+          "target_pos": {
+            "x": 0.65,
+            "y": 4.6
+          },
+          "path": [
+            {
+              "x": 0.65,
+              "y": -4.6
+            },
+            {
+              "x": 0.65,
+              "y": 4.6
+            }
+          ],
+          "priority": "normal"
+        },
+        {
+          "id": "npc_main",
+          "type": "npc",
+          "sprite": "car_red",
+          "start_pos": {
+            "x": 4.6,
+            "y": 0.65
+          },
+          "start_rotation": -90,
+          "target_pos": {
+            "x": -4.6,
+            "y": 0.65
+          },
+          "path": [
+            {
+              "x": 4.6,
+              "y": 0.65
+            },
+            {
+              "x": -4.6,
+              "y": 0.65
+            }
+          ],
+          "priority": "normal"
+        }
+      ],
+      "question": "По каким правилам проезжать перекрёсток?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Как по регулируемому: жёлтый разрешает движение",
+          "is_correct": false,
+          "feedback": "Мигающий жёлтый не разрешает проезд без учёта приоритета. Перекрёсток считается нерегулируемым — п. 6.2, 13.3 ПДД.",
+          "animation": "collision"
+        },
+        {
+          "id": "b",
+          "text": "Как нерегулируемый: уступить на главной",
+          "is_correct": true,
+          "feedback": "Верно. При мигающем жёлтом действуют правила нерегулируемых перекрёстков и знаки приоритета — п. 6.2, 13.3 ПДД.",
+          "animation": "yield"
+        }
+      ]
+    },
+    {
+      "id": "regulator_stop",
+      "type": "regulator",
+      "title": "Запрещающий жест",
+      "description": "Регулировщик обращён к вам грудью, его правая рука вытянута вперёд. Поперёк движется автомобиль.",
+      "difficulty": 2,
+      "road_layout": {
+        "type": "cross",
+        "lanes": 2,
+        "has_traffic_light": false,
+        "has_crosswalk": true,
+        "has_regulator": true,
+        "has_signs": false,
+        "signs": [],
+        "main_road_direction": "equal",
+        "light_state": "none",
+        "regulator_pose": "arm_forward"
+      },
+      "actors": [
+        {
+          "id": "player",
+          "type": "player",
+          "sprite": "car_blue",
+          "start_pos": {
+            "x": 0.65,
+            "y": -4.6
+          },
+          "start_rotation": 0,
+          "target_pos": {
+            "x": 0.65,
+            "y": 4.6
+          },
+          "path": [
+            {
+              "x": 0.65,
+              "y": -4.6
+            },
+            {
+              "x": 0.65,
+              "y": 4.6
+            }
+          ],
+          "priority": "normal"
+        },
+        {
+          "id": "npc_cross",
+          "type": "npc",
+          "sprite": "car_red",
+          "start_pos": {
+            "x": 4.6,
+            "y": 0.65
+          },
+          "start_rotation": -90,
+          "target_pos": {
+            "x": -4.6,
+            "y": 0.65
+          },
+          "path": [
+            {
+              "x": 4.6,
+              "y": 0.65
+            },
+            {
+              "x": -4.6,
+              "y": 0.65
+            }
+          ],
+          "priority": "normal"
+        },
+        {
+          "id": "regulator",
+          "type": "regulator",
+          "sprite": "regulator",
+          "start_pos": {
+            "x": 0.92,
+            "y": 0.79
+          },
+          "start_rotation": 0,
+          "target_pos": {
+            "x": 0.92,
+            "y": 0.79
+          },
+          "path": [],
+          "priority": "wait"
+        }
+      ],
+      "question": "Что означает этот сигнал для вас?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Движение запрещено, нужно остановиться",
+          "is_correct": true,
+          "feedback": "Верно. Вытянутая вперёд правая рука запрещает движение транспорту, к которому регулировщик обращён грудью — п. 6.10 ПДД.",
+          "animation": "stop"
+        },
+        {
+          "id": "b",
+          "text": "Можно ехать прямо, но нельзя поворачивать",
+          "is_correct": false,
+          "feedback": "Для вашего направления запрещены все манёвры, а не только повороты. Необходимо остановиться — п. 6.10 ПДД.",
+          "animation": "violation"
+        }
+      ]
+    },
+    {
+      "id": "regulator_left_allow",
+      "type": "regulator",
+      "title": "Разрешённый левый поворот",
+      "description": "Регулировщик стоит с опущенными руками боком к вам. Вы собираетесь повернуть налево.",
+      "difficulty": 3,
+      "road_layout": {
+        "type": "cross",
+        "lanes": 2,
+        "has_traffic_light": false,
+        "has_crosswalk": true,
+        "has_regulator": true,
+        "has_signs": false,
+        "signs": [],
+        "main_road_direction": "equal",
+        "light_state": "none",
+        "regulator_pose": "arms_down"
+      },
+      "actors": [
+        {
+          "id": "player",
+          "type": "player",
+          "sprite": "car_blue",
+          "start_pos": {
+            "x": 0.65,
+            "y": -4.6
+          },
+          "start_rotation": 0,
+          "target_pos": {
+            "x": -4.6,
+            "y": 0.65
+          },
+          "path": [
+            {
+              "x": 0.65,
+              "y": -4.6
+            },
+            {
+              "x": 0.65,
+              "y": 0.65
+            },
+            {
+              "x": 0.15,
+              "y": 0.65
+            },
+            {
+              "x": -4.6,
+              "y": 0.65
+            }
+          ],
+          "priority": "normal"
+        },
+        {
+          "id": "npc_stop",
+          "type": "npc",
+          "sprite": "car_red",
+          "start_pos": {
+            "x": 4.6,
+            "y": 0.65
+          },
+          "start_rotation": -90,
+          "target_pos": {
+            "x": 3.2,
+            "y": 0.65
+          },
+          "path": [
+            {
+              "x": 4.6,
+              "y": 0.65
+            },
+            {
+              "x": 3.2,
+              "y": 0.65
+            }
+          ],
+          "priority": "wait"
+        },
+        {
+          "id": "regulator",
+          "type": "regulator",
+          "sprite": "regulator",
+          "start_pos": {
+            "x": 0.92,
+            "y": 0.79
+          },
+          "start_rotation": 90,
+          "target_pos": {
+            "x": 0.92,
+            "y": 0.79
+          },
+          "path": [],
+          "priority": "wait"
+        }
+      ],
+      "question": "Разрешён ли вам левый поворот?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Да, со стороны бока поворот налево разрешён",
+          "is_correct": true,
+          "feedback": "Верно. При опущенных руках со стороны левого и правого бока разрешены движение прямо и поворот налево — п. 6.10 ПДД.",
+          "animation": "pass"
+        },
+        {
+          "id": "b",
+          "text": "Нет, разрешено только движение прямо",
+          "is_correct": false,
+          "feedback": "Со стороны бока при опущенных руках разрешены и движение прямо, и поворот налево. Поворот направо запрещён — п. 6.10 ПДД.",
+          "animation": "wait"
+        }
+      ]
+    },
+    {
+      "id": "roundabout_enter",
+      "type": "roundabout",
+      "title": "Въезд на круг",
+      "description": "Вы въезжаете на перекрёсток с круговым движением. По кругу уже приближается автомобиль.",
+      "difficulty": 2,
+      "road_layout": {
+        "type": "roundabout",
+        "lanes": 2,
+        "has_traffic_light": false,
+        "has_crosswalk": false,
+        "has_regulator": false,
+        "has_signs": false,
+        "signs": [
+          "4.3"
+        ],
+        "main_road_direction": "roundabout",
+        "light_state": "none",
+        "regulator_pose": "none"
+      },
+      "actors": [
+        {
+          "id": "player",
+          "type": "player",
+          "sprite": "car_blue",
+          "start_pos": {
+            "x": 0.65,
+            "y": -4.6
+          },
+          "start_rotation": 0,
+          "target_pos": {
+            "x": 2.1,
+            "y": 0.45
+          },
+          "path": [
+            {
+              "x": 0.65,
+              "y": -4.6
+            },
+            {
+              "x": 0.65,
+              "y": -1.65
+            },
+            {
+              "x": 1.8,
+              "y": -0.8
+            },
+            {
+              "x": 2.1,
+              "y": 0.45
+            }
+          ],
+          "priority": "normal"
+        },
+        {
+          "id": "npc_circle",
+          "type": "npc",
+          "sprite": "car_red",
+          "start_pos": {
+            "x": -2.1,
+            "y": 0.45
+          },
+          "start_rotation": 170,
+          "target_pos": {
+            "x": 2.1,
+            "y": 0.45
+          },
+          "path": [
+            {
+              "x": -2.1,
+              "y": 0.45
+            },
+            {
+              "x": -1.9,
+              "y": -0.7
+            },
+            {
+              "x": -0.65,
+              "y": -1.8
+            },
+            {
+              "x": 0.65,
+              "y": -1.65
+            },
+            {
+              "x": 1.8,
+              "y": -0.8
+            },
+            {
+              "x": 2.1,
+              "y": 0.45
+            }
+          ],
+          "priority": "normal"
+        }
+      ],
+      "question": "Кто имеет преимущество при въезде?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Я: въезжающий движется справа",
+          "is_correct": false,
+          "feedback": "Помеха справа здесь не применяется: круг — главная дорога. Въезжая, нужно уступить движущемуся по кругу — п. 13.9, 13.11¹ ПДД.",
+          "animation": "collision"
+        },
+        {
+          "id": "b",
+          "text": "Автомобиль на круге, я уступаю",
+          "is_correct": true,
+          "feedback": "Верно. На перекрёстке со знаком 4.3 преимущество имеет транспорт, движущийся по кругу — п. 13.9, 13.11¹ ПДД.",
+          "animation": "yield"
+        }
+      ]
+    },
+    {
+      "id": "roundabout_exit",
+      "type": "roundabout",
+      "title": "Съезд с круга",
+      "description": "Вы движетесь по кругу и собираетесь съехать направо. Со второстепенного въезда приближается автомобиль.",
+      "difficulty": 3,
+      "road_layout": {
+        "type": "roundabout",
+        "lanes": 2,
+        "has_traffic_light": false,
+        "has_crosswalk": false,
+        "has_regulator": false,
+        "has_signs": false,
+        "signs": [
+          "4.3"
+        ],
+        "main_road_direction": "roundabout",
+        "light_state": "none",
+        "regulator_pose": "none"
+      },
+      "actors": [
+        {
+          "id": "player",
+          "type": "player",
+          "sprite": "car_blue",
+          "start_pos": {
+            "x": -0.65,
+            "y": -1.8
+          },
+          "start_rotation": 81,
+          "target_pos": {
+            "x": 4.6,
+            "y": -0.65
+          },
+          "path": [
+            {
+              "x": -0.65,
+              "y": -1.8
+            },
+            {
+              "x": 1.2,
+              "y": -1.5
+            },
+            {
+              "x": 2.1,
+              "y": -0.65
+            },
+            {
+              "x": 4.6,
+              "y": -0.65
+            }
+          ],
+          "priority": "normal"
+        },
+        {
+          "id": "npc_enter",
+          "type": "npc",
+          "sprite": "car_red",
+          "start_pos": {
+            "x": 0.65,
+            "y": -4.6
+          },
+          "start_rotation": 0,
+          "target_pos": {
+            "x": 0.65,
+            "y": -2.6
+          },
+          "path": [
+            {
+              "x": 0.65,
+              "y": -4.6
+            },
+            {
+              "x": 0.65,
+              "y": -2.6
+            }
+          ],
+          "priority": "wait"
+        }
+      ],
+      "question": "Как правильно выполнить съезд?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Съехать, въезжающий обязан уступить",
+          "is_correct": true,
+          "feedback": "Верно. Вы уже движетесь по главной дороге — кругу. Въезжающий автомобиль должен уступить вам — п. 13.9 ПДД.",
+          "animation": "pass"
+        },
+        {
+          "id": "b",
+          "text": "Уступить въезжающему как помехе справа",
+          "is_correct": false,
+          "feedback": "Въезжающий находится на второстепенной дороге и сам уступает кругу. Правило помехи справа здесь не действует — п. 13.9 ПДД.",
+          "animation": "wait"
+        },
+        {
+          "id": "c",
+          "text": "Остановиться на круге до полного освобождения въезда",
+          "is_correct": false,
+          "feedback": "Останавливаться без необходимости не требуется и опасно. Имея преимущество, продолжайте движение и безопасно съезжайте — п. 13.9 ПДД.",
+          "animation": "wait"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+Road sign images / Изображения дорожных знаков
+
+2.1 "Главная дорога"
+Source: https://commons.wikimedia.org/wiki/File:RU_road_sign_2.1.svg
+Author: Юкатан (Wikimedia Commons)
+Source format converted to PNG without changing the sign design.
+License: Creative Commons Attribution-ShareAlike 3.0 Unported
+https://creativecommons.org/licenses/by-sa/3.0/
+
+2.4 "Уступите дорогу"
+Source: https://commons.wikimedia.org/wiki/File:RU_road_sign_2.4.svg
+Author: Юкатан (Wikimedia Commons)
+Source format converted to PNG without changing the sign design.
+License: Creative Commons Attribution-ShareAlike 3.0 Unported
+https://creativecommons.org/licenses/by-sa/3.0/

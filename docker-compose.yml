@@ -1,0 +1,10 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: crossroad-trainer:latest
+    container_name: crossroad-trainer
+    ports:
+      - "80:80"
+    restart: unless-stopped

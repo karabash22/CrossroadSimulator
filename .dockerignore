@@ -1,0 +1,8 @@
+**
+!Builds/
+!Builds/WebGL/
+!Builds/WebGL/**
+!deploy/
+!deploy/nginx.conf
+!Dockerfile
+!docker-compose.yml

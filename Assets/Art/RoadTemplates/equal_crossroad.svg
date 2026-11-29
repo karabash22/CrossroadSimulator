@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="866" height="746" viewBox="0 0 866 746">
+  <defs>
+    <linearGradient id="grass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d7e4d2"/>
+      <stop offset="1" stop-color="#bfd4bd"/>
+    </linearGradient>
+    <linearGradient id="asphalt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#505d63"/>
+      <stop offset="0.5" stop-color="#46545b"/>
+      <stop offset="1" stop-color="#3e4b52"/>
+    </linearGradient>
+    <linearGradient id="sidewalk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d2d2ca"/>
+      <stop offset="1" stop-color="#b8bbb6"/>
+    </linearGradient>
+    <pattern id="paving" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#8f9691" stroke-opacity="0.22" stroke-width="1"/>
+    </pattern>
+    <pattern id="lawnTexture" width="38" height="38" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="9" r="1.4" fill="#7fa47e" opacity="0.16"/>
+      <circle cx="29" cy="26" r="1" fill="#6f966f" opacity="0.13"/>
+    </pattern>
+  </defs>
+
+  <rect width="866" height="746" fill="url(#grass)"/>
+  <rect width="866" height="746" fill="url(#lawnTexture)"/>
+
+  <!-- Sidewalks and curbs -->
+  <rect x="307" y="0" width="252" height="746" fill="url(#sidewalk)"/>
+  <rect x="0" y="247" width="866" height="252" fill="url(#sidewalk)"/>
+  <rect x="307" y="0" width="252" height="746" fill="url(#paving)"/>
+  <rect x="0" y="247" width="866" height="252" fill="url(#paving)"/>
+
+  <!-- Road surface -->
+  <path d="M321 0H545V261H866V485H545V746H321V485H0V261H321Z" fill="url(#asphalt)"/>
+  <path d="M321 0V261M545 0V261M321 485V746M545 485V746M0 261H321M545 261H866M0 485H321M545 485H866" fill="none" stroke="#eef0e9" stroke-opacity="0.34" stroke-width="3"/>
+  <path d="M316 0V247M550 0V247M316 499V746M550 499V746M0 256H307M559 256H866M0 490H307M559 490H866" fill="none" stroke="#929a94" stroke-width="3"/>
+
+  <!-- Lane dividers; center matches gameplay coordinates x=0 / y=0 -->
+  <g fill="none" stroke="#eee9d5" stroke-width="4" stroke-linecap="butt" stroke-dasharray="34 28">
+    <path d="M433 0V202M433 544V746"/>
+    <path d="M0 373H202M544 373H866"/>
+  </g>
+
+  <!-- Zebra crossings -->
+  <g fill="#f4f2e8" opacity="0.9">
+    <rect x="341" y="209" width="13" height="38" rx="1"/>
+    <rect x="364" y="209" width="13" height="38" rx="1"/>
+    <rect x="387" y="209" width="13" height="38" rx="1"/>
+    <rect x="410" y="209" width="13" height="38" rx="1"/>
+    <rect x="433" y="209" width="13" height="38" rx="1"/>
+    <rect x="456" y="209" width="13" height="38" rx="1"/>
+    <rect x="479" y="209" width="13" height="38" rx="1"/>
+    <rect x="502" y="209" width="13" height="38" rx="1"/>
+    <rect x="525" y="209" width="13" height="38" rx="1"/>
+
+    <rect x="341" y="499" width="13" height="38" rx="1"/>
+    <rect x="364" y="499" width="13" height="38" rx="1"/>
+    <rect x="387" y="499" width="13" height="38" rx="1"/>
+    <rect x="410" y="499" width="13" height="38" rx="1"/>
+    <rect x="433" y="499" width="13" height="38" rx="1"/>
+    <rect x="456" y="499" width="13" height="38" rx="1"/>
+    <rect x="479" y="499" width="13" height="38" rx="1"/>
+    <rect x="502" y="499" width="13" height="38" rx="1"/>
+    <rect x="525" y="499" width="13" height="38" rx="1"/>
+
+    <rect x="499" y="281" width="38" height="13" rx="1"/>
+    <rect x="499" y="304" width="38" height="13" rx="1"/>
+    <rect x="499" y="327" width="38" height="13" rx="1"/>
+    <rect x="499" y="350" width="38" height="13" rx="1"/>
+    <rect x="499" y="373" width="38" height="13" rx="1"/>
+    <rect x="499" y="396" width="38" height="13" rx="1"/>
+    <rect x="499" y="419" width="38" height="13" rx="1"/>
+    <rect x="499" y="442" width="38" height="13" rx="1"/>
+    <rect x="499" y="465" width="38" height="13" rx="1"/>
+
+    <rect x="209" y="281" width="38" height="13" rx="1"/>
+    <rect x="209" y="304" width="38" height="13" rx="1"/>
+    <rect x="209" y="327" width="38" height="13" rx="1"/>
+    <rect x="209" y="350" width="38" height="13" rx="1"/>
+    <rect x="209" y="373" width="38" height="13" rx="1"/>
+    <rect x="209" y="396" width="38" height="13" rx="1"/>
+    <rect x="209" y="419" width="38" height="13" rx="1"/>
+    <rect x="209" y="442" width="38" height="13" rx="1"/>
+    <rect x="209" y="465" width="38" height="13" rx="1"/>
+  </g>
+
+  <!-- Small roadside details -->
+  <g fill="#65716e" opacity="0.55">
+    <rect x="313" y="88" width="6" height="25" rx="2"/>
+    <rect x="547" y="633" width="6" height="25" rx="2"/>
+    <rect x="694" y="253" width="25" height="6" rx="2"/>
+    <rect x="147" y="487" width="25" height="6" rx="2"/>
+  </g>
+  <g fill="none" stroke="#a8b39f" stroke-width="2" opacity="0.55">
+    <circle cx="104" cy="99" r="31"/>
+    <circle cx="756" cy="650" r="26"/>
+  </g>
+</svg>
